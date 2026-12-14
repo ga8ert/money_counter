@@ -311,7 +311,7 @@ abstract class AppLocalizations {
   /// No description provided for @ratesNotLoaded.
   ///
   /// In en, this message translates to:
-  /// **'Exchange rates not loaded yet — they need an internet connection.'**
+  /// **'Exchange rates not loaded yet – they need an internet connection.'**
   String get ratesNotLoaded;
 
   /// No description provided for @missingRate.
@@ -341,7 +341,7 @@ abstract class AppLocalizations {
   /// No description provided for @importAmountUnreadable.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t read the amount \"{raw}\" — please enter it.'**
+  /// **'Couldn\'t read the amount \"{raw}\" – please enter it.'**
   String importAmountUnreadable(String raw);
 
   /// No description provided for @rememberChoice.
@@ -599,7 +599,7 @@ abstract class AppLocalizations {
   /// No description provided for @walletIntro.
   ///
   /// In en, this message translates to:
-  /// **'Your iPhone can send every Apple Pay payment to the app. Set it up once in the Shortcuts app — it takes about a minute.'**
+  /// **'Your iPhone can send every Apple Pay payment to the app. Set it up once in the Shortcuts app – it takes about a minute.'**
   String get walletIntro;
 
   /// No description provided for @walletAddShortcut.
@@ -659,7 +659,7 @@ abstract class AppLocalizations {
   /// No description provided for @walletCheck.
   ///
   /// In en, this message translates to:
-  /// **'Check: pay with Apple Pay once — the payment appears on the home screen. Payments from remembered cards and shops are filed automatically.'**
+  /// **'Check: pay with Apple Pay once – the payment appears on the home screen. Payments from remembered cards and shops are filed automatically.'**
   String get walletCheck;
 
   /// No description provided for @walletNote.

@@ -7,6 +7,11 @@ import UIKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    // Screenshot script: `-demo "de stats"` launch argument -> flutter.demo,
+    // read by lib/demo.dart only in --dart-define=DEMO=true builds.
+    if let demo = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)["demo"] as? String {
+      UserDefaults.standard.set(demo, forKey: "flutter.demo")
+    }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 

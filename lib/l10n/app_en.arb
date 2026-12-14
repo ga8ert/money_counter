@@ -50,7 +50,7 @@
       }
     }
   },
-  "ratesNotLoaded": "Exchange rates not loaded yet — they need an internet connection.",
+  "ratesNotLoaded": "Exchange rates not loaded yet – they need an internet connection.",
   "missingRate": "Not counted, no exchange rate yet: {currencies}",
   "@missingRate": {
     "placeholders": {
@@ -69,7 +69,7 @@
     }
   },
   "unknownMerchant": "Payment",
-  "importAmountUnreadable": "Couldn't read the amount \"{raw}\" — please enter it.",
+  "importAmountUnreadable": "Couldn't read the amount \"{raw}\" – please enter it.",
   "@importAmountUnreadable": {
     "placeholders": {
       "raw": {
@@ -126,7 +126,7 @@
   "themeDark": "Dark",
   "walletConnect": "Apple Wallet",
   "walletConnectSubtitle": "Add card payments automatically",
-  "walletIntro": "Your iPhone can send every Apple Pay payment to the app. Set it up once in the Shortcuts app — it takes about a minute.",
+  "walletIntro": "Your iPhone can send every Apple Pay payment to the app. Set it up once in the Shortcuts app – it takes about a minute.",
   "walletAddShortcut": "Add the shortcut",
   "walletOpenShortcuts": "Open Shortcuts",
   "walletStep1": "Open Shortcuts → the Automation tab → tap +.",
@@ -136,7 +136,7 @@
   "walletStep5Action": "Fill each field without typing: tap the field → Select Variable → tap “Receive transaction as input” at the top. Then tap the blue “Shortcut Input” that appeared in the field and choose: Amount → Amount, Merchant → Merchant, Card → Card or Pass.",
   "walletStep4Shortcut": "Pick “Run Shortcut” → “Azix” and pass Shortcut Input to it.",
   "walletStep6": "Tap the checkmark at the top right.",
-  "walletCheck": "Check: pay with Apple Pay once — the payment appears on the home screen. Payments from remembered cards and shops are filed automatically.",
+  "walletCheck": "Check: pay with Apple Pay once – the payment appears on the home screen. Payments from remembered cards and shops are filed automatically.",
   "walletNote": "iOS 17 or newer. The app does not need to be open.",
   "day": "Day",
   "today": "Today",

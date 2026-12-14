@@ -114,7 +114,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get ratesNotLoaded => 'Курси ще не завантажено — потрібен інтернет.';
+  String get ratesNotLoaded => 'Курси ще не завантажено – потрібен інтернет.';
 
   @override
   String missingRate(String currencies) {
@@ -141,7 +141,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String importAmountUnreadable(String raw) {
-    return 'Не вдалося прочитати суму «$raw» — введіть її вручну.';
+    return 'Не вдалося прочитати суму «$raw» – введіть її вручну.';
   }
 
   @override
@@ -276,7 +276,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get walletIntro =>
-      'iPhone може передавати в застосунок кожну оплату Apple Pay. Це налаштовується один раз у застосунку «Команди» — приблизно хвилина.';
+      'iPhone може передавати в застосунок кожну оплату Apple Pay. Це налаштовується один раз у застосунку «Команди» – приблизно хвилина.';
 
   @override
   String get walletAddShortcut => 'Додати команду';
@@ -312,7 +312,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get walletCheck =>
-      'Перевірка: заплатіть раз через Apple Pay — оплата з’явиться на головному екрані. Оплати із запам’ятаних карток і магазинів розносяться автоматично.';
+      'Перевірка: заплатіть раз через Apple Pay – оплата з’явиться на головному екрані. Оплати із запам’ятаних карток і магазинів розносяться автоматично.';
 
   @override
   String get walletNote =>

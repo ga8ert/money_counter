@@ -25,6 +25,8 @@
 		A1B2C3D4E5F6071829R1FFFE /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829R1FFFF /* Localizable.strings */; };
 		A1B2C3D4E5F6071829W1FFFE /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829W1FFFF /* Localizable.strings */; };
 		BB173024E8C8DE4DBC1242B3 /* MoneyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0B8878698E8EF7D40983524 /* MoneyWidget.swift */; };
+		E8589C5A22B9ED62C099A9D8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 6C16EDBF5354E8E563554DB9 /* PrivacyInfo.xcprivacy */; };
+		F37542991343600080619130 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9AD68B827670933A8102BEBE /* PrivacyInfo.xcprivacy */; };
 		F47D66D3BC981A456BD09DBD /* AddFromWidgetIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38C0BADFC5DCEA5102B42057 /* AddFromWidgetIntent.swift */; };
 /* End PBXBuildFile section */
 
@@ -81,6 +83,7 @@
 		3C2434327285FE3B1D51E36B /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
 		47F002F8C979287D5379ADB5 /* MoneyWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = MoneyWidget.entitlements; sourceTree = "<group>"; };
 		6192EEC9A20DD3A24B28E254 /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		6C16EDBF5354E8E563554DB9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -93,6 +96,7 @@
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9AD68B827670933A8102BEBE /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		9C44050171882137F2AD76EB /* MoneyWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MoneyWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1B2C3D4E5F60718293A4B01 /* WalletInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletInbox.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4C01 /* SharedWallets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedWallets.swift; sourceTree = "<group>"; };
@@ -214,6 +218,7 @@
 				C0B8878698E8EF7D40983524 /* MoneyWidget.swift */,
 				D4897CF69812FF195157D4EB /* Info.plist */,
 				47F002F8C979287D5379ADB5 /* MoneyWidget.entitlements */,
+				6C16EDBF5354E8E563554DB9 /* PrivacyInfo.xcprivacy */,
 			);
 			path = MoneyWidget;
 			sourceTree = "<group>";
@@ -258,6 +263,7 @@
 				A1B2C3D4E5F60718293A4C01 /* SharedWallets.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				0168AE2F71CE6E4F04E30662 /* Runner.entitlements */,
+				9AD68B827670933A8102BEBE /* PrivacyInfo.xcprivacy */,
 			);
 			path = Runner;
 			sourceTree = "<group>";
@@ -389,6 +395,7 @@
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
+				F37542991343600080619130 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -397,6 +404,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1B2C3D4E5F6071829W1FFFE /* Localizable.strings in Resources */,
+				E8589C5A22B9ED62C099A9D8 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

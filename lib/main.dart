@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart';
 
 import 'core/theme.dart';
+import 'demo.dart';
 import 'data/local_repository.dart';
 import 'l10n/l10n.dart';
 import 'data/models/money_transaction.dart';
@@ -24,11 +25,13 @@ Future<void> main() async {
 
   final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
   final repo = LocalRepository(deviceLocale: deviceLocale);
+  if (kDemo) await resetForDemo();
   await repo.init();
+  if (kDemo) await seedDemo(repo);
   final state = AppState(
     repo,
     walletInbox: WalletInbox(),
-    fetchRates: fetchNbuRates,
+    fetchRates: kDemo ? null : fetchNbuRates,
     cloud: defaultTargetPlatform == TargetPlatform.iOS
         ? SharedWalletsApi()
         : null,
@@ -67,6 +70,14 @@ class _SpendAppState extends State<SpendApp> {
     super.initState();
     _links = widget.links?.listen(_openLink);
     _joins = state.sharedJoins.listen(_onJoin);
+    if (kDemo) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Future.delayed(const Duration(milliseconds: 800), () {
+          final nav = _navigator.currentState;
+          if (nav != null) openDemoScreen(nav, state);
+        });
+      });
+    }
   }
 
   /// An invitation link was opened: show the joined wallet, or say why not.

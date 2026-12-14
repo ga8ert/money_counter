@@ -115,7 +115,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ratesNotLoaded =>
-      'Exchange rates not loaded yet — they need an internet connection.';
+      'Exchange rates not loaded yet – they need an internet connection.';
 
   @override
   String missingRate(String currencies) {
@@ -141,7 +141,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String importAmountUnreadable(String raw) {
-    return 'Couldn\'t read the amount \"$raw\" — please enter it.';
+    return 'Couldn\'t read the amount \"$raw\" – please enter it.';
   }
 
   @override
@@ -277,7 +277,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walletIntro =>
-      'Your iPhone can send every Apple Pay payment to the app. Set it up once in the Shortcuts app — it takes about a minute.';
+      'Your iPhone can send every Apple Pay payment to the app. Set it up once in the Shortcuts app – it takes about a minute.';
 
   @override
   String get walletAddShortcut => 'Add the shortcut';
@@ -312,7 +312,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walletCheck =>
-      'Check: pay with Apple Pay once — the payment appears on the home screen. Payments from remembered cards and shops are filed automatically.';
+      'Check: pay with Apple Pay once – the payment appears on the home screen. Payments from remembered cards and shops are filed automatically.';
 
   @override
   String get walletNote => 'iOS 17 or newer. The app does not need to be open.';
