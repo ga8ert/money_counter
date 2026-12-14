@@ -1,0 +1,8 @@
+/* Texts iOS shows outside the Flutter UI (Shortcuts, widget gallery). */
+"Add transaction" = "Aggiungi operazione";
+"Type" = "Tipo";
+"Balance, safe to spend today and quick add." = "Saldo, spendibile oggi e aggiunta rapida.";
+"Show" = "Mostra";
+"Daily budget" = "Budget giornaliero";
+"Total balance" = "Saldo totale";
+"Choose what the widget shows." = "Scegli cosa mostra il widget.";

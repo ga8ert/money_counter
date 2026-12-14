@@ -1,0 +1,345 @@
+{
+  "@@locale": "en",
+  "appTitle": "Azix",
+  "totalBalance": "Total balance",
+  "monthSummary": "This month: {income}  ·  {expense}",
+  "@monthSummary": {
+    "placeholders": {
+      "income": {
+        "type": "String"
+      },
+      "expense": {
+        "type": "String"
+      }
+    }
+  },
+  "income": "Income",
+  "expense": "Expense",
+  "history": "History",
+  "noTransactions": "No transactions yet",
+  "noCategory": "Uncategorized",
+  "category": "Category",
+  "choose": "Choose",
+  "account": "Account",
+  "accounts": "Accounts",
+  "noteHint": "Note (optional)",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "newAccount": "New account",
+  "accountNameHint": "Name",
+  "initialBalanceHint": "Starting balance (0)",
+  "includeInTotal": "Include in total balance",
+  "excludedFromTotal": "Not included in total",
+  "addAccount": "Account",
+  "deleteAccountTitle": "Delete account?",
+  "deleteAccountBody": "All transactions of this account will be deleted too.",
+  "accountTypeCard": "Card",
+  "accountTypeCash": "Cash",
+  "accountTypeInvestment": "Investments",
+  "accountTypeOther": "Other",
+  "settings": "Settings",
+  "currency": "Currency",
+  "currencyNote": "The total balance and monthly totals are shown in this currency. Accounts in other currencies are converted at the National Bank of Ukraine rate.",
+  "mainCurrency": "Main currency",
+  "ratesUpdated": "Rates as of {date}",
+  "@ratesUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ratesNotLoaded": "Exchange rates not loaded yet — they need an internet connection.",
+  "missingRate": "Not counted, no exchange rate yet: {currencies}",
+  "@missingRate": {
+    "placeholders": {
+      "currencies": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPending": "{count, plural, =1{1 Wallet payment to sort} other{{count} Wallet payments to sort}}",
+  "walletInboxTitle": "New from Wallet",
+  "@walletPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unknownMerchant": "Payment",
+  "importAmountUnreadable": "Couldn't read the amount \"{raw}\" — please enter it.",
+  "@importAmountUnreadable": {
+    "placeholders": {
+      "raw": {
+        "type": "String"
+      }
+    }
+  },
+  "rememberChoice": "Sort automatically next time",
+  "discard": "Discard",
+  "categories": "Categories",
+  "newCategory": "New category",
+  "group": "Group",
+  "noGroup": "No group",
+  "newGroup": "New group",
+  "color": "Colour",
+  "colorFromGroup": "Colour comes from the group {group}",
+  "@colorFromGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteCategoryTitle": "Delete category?",
+  "deleteCategoryBody": "Its transactions stay, but without a category.",
+  "deleteGroupTitle": "Delete group?",
+  "deleteGroupBody": "Its categories stay and get their own colours back.",
+  "emptyGroup": "No categories yet",
+  "addCategory": "Category",
+  "addGroup": "Group",
+  "groupLiving": "Household",
+  "groupLife": "Lifestyle",
+  "catFood": "Food",
+  "catHome": "Home",
+  "catTransport": "Transport",
+  "catFun": "Entertainment",
+  "catHealth": "Health",
+  "catOther": "Other",
+  "catSalary": "Salary",
+  "catOtherIncome": "Other",
+  "statistics": "Statistics",
+  "month": "Month",
+  "year": "Year",
+  "net": "Net",
+  "expensesByCategory": "Expenses by category",
+  "noTransactionsDay": "No transactions this day",
+  "noTransactionsPeriod": "No transactions in this period",
+  "statsCountedNote": "Only accounts included in the total balance are counted.",
+  "language": "Language",
+  "languageSystem": "As on the phone",
+  "theme": "Theme",
+  "themeSystem": "As on the phone",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "walletConnect": "Apple Wallet",
+  "walletConnectSubtitle": "Add card payments automatically",
+  "walletIntro": "Your iPhone can send every Apple Pay payment to the app. Set it up once in the Shortcuts app — it takes about a minute.",
+  "walletAddShortcut": "Add the shortcut",
+  "walletOpenShortcuts": "Open Shortcuts",
+  "walletStep1": "Open Shortcuts → the Automation tab → tap +.",
+  "walletStep2": "Choose Transaction (Wallet).",
+  "walletStep3": "Select your cards, leave all categories on, choose Run Immediately, then Next.",
+  "walletStep4Action": "Tap New Blank Automation → Add Action, search for “Azix” and pick “Add Wallet payment”.",
+  "walletStep5Action": "Fill each field without typing: tap the field → Select Variable → tap “Receive transaction as input” at the top. Then tap the blue “Shortcut Input” that appeared in the field and choose: Amount → Amount, Merchant → Merchant, Card → Card or Pass.",
+  "walletStep4Shortcut": "Pick “Run Shortcut” → “Azix” and pass Shortcut Input to it.",
+  "walletStep6": "Tap the checkmark at the top right.",
+  "walletCheck": "Check: pay with Apple Pay once — the payment appears on the home screen. Payments from remembered cards and shops are filed automatically.",
+  "walletNote": "iOS 17 or newer. The app does not need to be open.",
+  "day": "Day",
+  "today": "Today",
+  "previous": "Previous",
+  "next": "Next",
+  "importBackup": "Import data",
+  "importBackupSubtitle": "History from another money app or your bank",
+  "importReading": "Reading the file…",
+  "importFailed": "Couldn't find transactions in this file.",
+  "importSummary": "{accounts} accounts, {categories} categories, {transactions} transactions and {transfers} transfers from {from} to {to}.",
+  "@importSummary": {
+    "placeholders": {
+      "accounts": {
+        "type": "int"
+      },
+      "categories": {
+        "type": "int"
+      },
+      "transactions": {
+        "type": "int"
+      },
+      "transfers": {
+        "type": "int"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "importReplace": "Replace my data",
+  "importReplaceNote": "Removes the accounts, categories and history in the app now, and makes {currency} the main currency, as in the backup.",
+  "@importReplaceNote": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "importAdd": "Add to my data",
+  "importAddNote": "What you have stays. Importing the same file again updates its entries instead of duplicating them.",
+  "importDone": "Imported {count} entries",
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transfer": "Transfer",
+  "fromAccount": "From account",
+  "toAccount": "To account",
+  "received": "Received",
+  "transferBetweenAccounts": "Transfer between accounts",
+  "transactionDate": "Date",
+  "merchant": "Merchant",
+  "source": "Added",
+  "sourceManual": "By hand",
+  "sourceShortcut": "Apple Wallet",
+  "sourceImported": "Imported",
+  "deleteTransactionTitle": "Delete transaction?",
+  "deleteTransferBody": "Both sides of the transfer will be deleted.",
+  "noRateToMove": "No exchange rate to convert into this account's currency.",
+  "merchants": "Shops",
+  "merchantsSubtitle": "Which category each shop's payments go to",
+  "noMerchants": "No shops yet. A shop appears here when you sort an Apple Wallet payment with “Sort automatically next time” on.",
+  "forgetMerchant": "Forget this shop",
+  "forgetMerchantNote": "The next payment from it will be asked about again.",
+  "appearance": "Appearance",
+  "importReplaceNoteKeep": "Removes the accounts, categories and history in the app now.",
+  "importNewAccount": "New account “{name}”",
+  "@importNewAccount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importSkippedTransfers": "Transfers between accounts are left out: {count}.",
+  "@importSkippedTransfers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutDeveloper": "Developer",
+  "aboutTagline": "We build apps that connect people",
+  "aboutText": "A small studio making social apps, games and privacy-friendly utilities for iPhone, Android and Mac.",
+  "exportData": "Export data",
+  "exportDataSubtitle": "Save everything to a file to restore it later",
+  "exportDone": "Saved. To restore, use Import data and pick this file.",
+  "exportFailed": "Couldn't save the file.",
+  "sharedWallet": "Shared wallet",
+  "newSharedWallet": "New shared wallet",
+  "sharedWalletIntro": "One balance with other people: everyone adds their top-ups and expenses, and everyone sees them. Kept in iCloud; invite people with a link.",
+  "sharedWalletNameHint": "Name, e.g. Family",
+  "yourName": "Your name",
+  "yourNameNote": "The other members see you by this name.",
+  "create": "Create",
+  "invite": "Invite",
+  "inviteMessage": "Join the shared wallet “{name}” in Azix:",
+  "@inviteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "members": "Members",
+  "youSuffix": "{name} (you)",
+  "@youSuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "memberSummary": "Put in {deposited} · share of expenses {share}",
+  "@memberSummary": {
+    "placeholders": {
+      "deposited": {
+        "type": "String"
+      },
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "debts": "Who owes whom",
+  "allSettled": "Everyone is even",
+  "settleUp": "Settled",
+  "settleUpTitle": "Mark as settled?",
+  "settleUpBody": "{from} gave {to} {amount} directly, outside the wallet.",
+  "@settleUpBody": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "settlements": "Settled directly",
+  "topUp": "Top up",
+  "addedBy": "Added by",
+  "leaveWallet": "Leave wallet",
+  "leaveWalletBody": "The wallet disappears from this phone. The other members keep it.",
+  "deleteWalletForAll": "Delete for everyone",
+  "deleteSharedWalletBody": "The wallet and all its transactions are deleted for every member.",
+  "rename": "Rename",
+  "noICloud": "Sign in to iCloud in the iPhone Settings to use shared wallets.",
+  "cloudOffline": "No connection to iCloud. Changes will be sent once you are online.",
+  "cloudFailed": "Couldn't reach iCloud. Try again.",
+  "sharedSplitNote": "Expenses are split equally between the members. Top-ups count for whoever made them.",
+  "sharedMembersCount": "Members: {count}",
+  "@sharedMembersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedBadge": "Shared",
+  "yesterday": "Yesterday",
+  "safeToday": "Safe to spend today",
+  "overToday": "Over today's budget",
+  "budgetPerDay": "{perDay} a day · {left} left this month",
+  "@budgetPerDay": {
+    "placeholders": {
+      "perDay": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetMonthOver": "Monthly budget exceeded by {amount}",
+  "@budgetMonthOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "setBudget": "Set a monthly budget",
+  "monthlyBudget": "Monthly budget",
+  "budgetNote": "How much you plan to spend in a month. Azix spreads what is left over the remaining days and shows how much you can spend today, in the app and in the widget.",
+  "budgetSuggestion": "You usually spend about {amount} a month",
+  "@budgetSuggestion": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "removeBudget": "Remove budget",
+  "budgetOff": "Not set"
+}

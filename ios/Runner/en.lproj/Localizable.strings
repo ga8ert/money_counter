@@ -1,0 +1,8 @@
+/* Texts iOS shows outside the Flutter UI (Shortcuts, widget gallery). */
+"Add Wallet payment" = "Add Wallet payment";
+"Saves a card payment to Azix." = "Saves a card payment to Azix.";
+"Amount" = "Amount";
+"Merchant" = "Merchant";
+"Card" = "Card";
+"Add transaction" = "Add transaction";
+"Type" = "Type";

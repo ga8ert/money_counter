@@ -1,0 +1,8 @@
+/* Texts iOS shows outside the Flutter UI (Shortcuts, widget gallery). */
+"Add Wallet payment" = "Dodaj płatność z Wallet";
+"Saves a card payment to Azix." = "Zapisuje płatność kartą w Azix.";
+"Amount" = "Kwota";
+"Merchant" = "Sprzedawca";
+"Card" = "Karta";
+"Add transaction" = "Dodaj operację";
+"Type" = "Typ";
