@@ -165,6 +165,7 @@
   "noICloud": "Zaloguj się do iCloud w Ustawieniach iPhone’a, aby korzystać ze wspólnych portfeli.",
   "cloudOffline": "Brak połączenia z iCloud. Zmiany zostaną wysłane, gdy będziesz online.",
   "cloudFailed": "Nie udało się połączyć z iCloud. Spróbuj ponownie.",
+  "joinFailed": "Nie udało się dołączyć do wspólnego portfela.",
   "sharedSplitNote": "Wydatki są dzielone po równo między członków. Wpłaty liczą się dla osoby, która je zrobiła.",
   "sharedMembersCount": "Członkowie: {count}",
   "sharedBadge": "Wspólny",

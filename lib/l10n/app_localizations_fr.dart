@@ -578,6 +578,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cloudFailed => 'Impossible de joindre iCloud. Réessayez.';
 
   @override
+  String get joinFailed => 'Impossible de rejoindre le portefeuille partagé.';
+
+  @override
   String get sharedSplitNote =>
       'Les dépenses sont partagées à parts égales entre les membres. Les versements comptent pour la personne qui les a faits.';
 

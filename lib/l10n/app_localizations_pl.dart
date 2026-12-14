@@ -576,6 +576,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie udało się połączyć z iCloud. Spróbuj ponownie.';
 
   @override
+  String get joinFailed => 'Nie udało się dołączyć do wspólnego portfela.';
+
+  @override
   String get sharedSplitNote =>
       'Wydatki są dzielone po równo między członków. Wpłaty liczą się dla osoby, która je zrobiła.';
 

@@ -53,7 +53,11 @@ class AppState extends ChangeNotifier with _SharedWallets {
   void start() {
     if (_lifecycle != null) return;
     _inbox?.listen(syncWalletInbox);
-    _cloud?.listen(syncShared);
+    _cloud?.listen(
+      syncShared,
+      onJoined: _joinedSharedWallet,
+      onJoinFailed: _joinSharedWalletFailed,
+    );
     _lifecycle = AppLifecycleListener(
       onResume: () {
         syncWalletInbox();
@@ -211,6 +215,7 @@ class AppState extends ChangeNotifier with _SharedWallets {
   void dispose() {
     _lifecycle?.dispose();
     _stopSharedTimer();
+    _joins.close();
     super.dispose();
   }
 

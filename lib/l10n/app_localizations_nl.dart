@@ -576,6 +576,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get cloudFailed => 'Kan iCloud niet bereiken. Probeer het opnieuw.';
 
   @override
+  String get joinFailed => 'Deelnemen aan de gedeelde portemonnee is mislukt.';
+
+  @override
   String get sharedSplitNote =>
       'Uitgaven worden gelijk verdeeld over de leden. Stortingen tellen voor wie ze heeft gedaan.';
 

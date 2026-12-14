@@ -1107,6 +1107,12 @@ abstract class AppLocalizations {
   /// **'Couldn\'t reach iCloud. Try again.'**
   String get cloudFailed;
 
+  /// No description provided for @joinFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t join the shared wallet.'**
+  String get joinFailed;
+
   /// No description provided for @sharedSplitNote.
   ///
   /// In en, this message translates to:

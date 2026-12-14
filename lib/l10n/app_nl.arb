@@ -165,6 +165,7 @@
   "noICloud": "Log in bij iCloud in de iPhone-instellingen om gedeelde potten te gebruiken.",
   "cloudOffline": "Geen verbinding met iCloud. Wijzigingen worden verstuurd zodra je online bent.",
   "cloudFailed": "Kan iCloud niet bereiken. Probeer het opnieuw.",
+  "joinFailed": "Deelnemen aan de gedeelde portemonnee is mislukt.",
   "sharedSplitNote": "Uitgaven worden gelijk verdeeld over de leden. Stortingen tellen voor wie ze heeft gedaan.",
   "sharedMembersCount": "Leden: {count}",
   "sharedBadge": "Gedeeld",

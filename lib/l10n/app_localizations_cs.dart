@@ -575,6 +575,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get cloudFailed => 'Nepodařilo se spojit s iCloudem. Zkuste to znovu.';
 
   @override
+  String get joinFailed => 'Ke sdílené peněžence se nepodařilo připojit.';
+
+  @override
   String get sharedSplitNote =>
       'Výdaje se dělí rovným dílem mezi členy. Vklady se počítají tomu, kdo je provedl.';
 

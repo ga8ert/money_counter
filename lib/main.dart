@@ -17,6 +17,7 @@ import 'services/wallet_inbox.dart';
 import 'state/app_state.dart';
 import 'ui/add_transaction_sheet.dart';
 import 'ui/home_screen.dart';
+import 'ui/shared_wallet_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,12 +58,31 @@ class _SpendAppState extends State<SpendApp> {
   /// MaterialApp.
   late final _look = _LookListenable(widget.state);
   final _navigator = GlobalKey<NavigatorState>();
+  final _messenger = GlobalKey<ScaffoldMessengerState>();
   StreamSubscription<Uri>? _links;
+  StreamSubscription<SharedJoin>? _joins;
 
   @override
   void initState() {
     super.initState();
     _links = widget.links?.listen(_openLink);
+    _joins = state.sharedJoins.listen(_onJoin);
+  }
+
+  /// An invitation link was opened: show the joined wallet, or say why not.
+  void _onJoin(SharedJoin join) {
+    final nav = _navigator.currentState;
+    if (nav == null) return;
+    final error = join.error, id = join.accountId;
+    if (error != null) {
+      final l = nav.context.l10n;
+      _messenger.currentState?.showSnackBar(
+        SnackBar(content: Text('${l.joinFailed} ${cloudErrorText(l, error)}')),
+      );
+    } else if (id != null) {
+      nav.popUntil((r) => r.isFirst);
+      openSharedWalletScreen(nav.context, state, id);
+    }
   }
 
   /// moneycounter://add?type=income|expense opens the add sheet;
@@ -85,6 +105,7 @@ class _SpendAppState extends State<SpendApp> {
   @override
   void dispose() {
     _links?.cancel();
+    _joins?.cancel();
     _look.dispose();
     super.dispose();
   }
@@ -100,6 +121,7 @@ class _SpendAppState extends State<SpendApp> {
   Widget _app(Locale? locale, ThemeMode themeMode) {
     return MaterialApp(
       navigatorKey: _navigator,
+      scaffoldMessengerKey: _messenger,
       // Chosen in settings; null = phone language (see the callback below).
       locale: locale,
       onGenerateTitle: (context) => context.l10n.appTitle,

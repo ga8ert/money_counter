@@ -18,12 +18,20 @@ class FakeCloud extends SharedWalletsApi {
   final owners = <String, String>{};
   int invites = 0;
 
+  /// Zones iCloud does not list yet (just joined by a link).
+  final unlisted = <String>{};
+  void Function(CloudWalletRef ref)? joined;
+
   void _check() {
     if (offline) throw const CloudException('offline');
   }
 
   @override
-  void listen(void Function() onChanged) {}
+  void listen(
+    void Function() onChanged, {
+    void Function(CloudWalletRef ref)? onJoined,
+    void Function(String code)? onJoinFailed,
+  }) => joined = onJoined;
 
   @override
   Future<String?> userId() async => user;
@@ -31,7 +39,10 @@ class FakeCloud extends SharedWalletsApi {
   @override
   Future<List<CloudWalletRef>> list() async {
     _check();
-    return [for (final z in zones.keys) CloudWalletRef(z, owners[z]!)];
+    return [
+      for (final z in zones.keys)
+        if (!unlisted.contains(z)) CloudWalletRef(z, owners[z]!),
+    ];
   }
 
   @override
@@ -131,6 +142,7 @@ MoneyTransaction _tx(String author, TxType type, int amount, {String? tr}) =>
     );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() => initializeDateFormatting());
 
   group('sharedBalances', () {
@@ -189,6 +201,40 @@ void main() {
   });
 
   group('sync', () {
+    test('opening an invitation link shows the wallet at once', () async {
+      final cloud = FakeCloud('ann');
+      final ann = await _state(cloud);
+      await ann.setMySharedName('Ann');
+      expect(
+        await ann.createSharedWallet(name: 'Trip', currency: 'EUR'),
+        isNull,
+      );
+      final zone = cloud.zones.keys.single;
+
+      cloud.user = 'bob';
+      cloud.unlisted.add(zone);
+      final bob = await _state(cloud);
+      bob.start();
+      await bob.syncShared();
+      expect(bob.accounts.where((a) => a.isShared), isEmpty);
+
+      final joins = <SharedJoin>[];
+      bob.sharedJoins.listen(joins.add);
+      cloud.joined!(CloudWalletRef(zone, 'ann'));
+      await pumpEventQueue();
+      await bob.syncShared();
+      await pumpEventQueue();
+      expect(bob.accounts.where((a) => a.isShared).single.name, 'Trip');
+      expect(joins.single.name, 'Trip');
+
+      // Once iCloud lists it, it is an ordinary shared wallet.
+      cloud.unlisted.clear();
+      await bob.syncShared();
+      expect(bob.accounts.where((a) => a.isShared), hasLength(1));
+      bob.dispose();
+      ann.dispose();
+    });
+
     test('a wallet made on one phone is seen and changed on another', () async {
       final cloud = FakeCloud('ann');
       final ann = await _state(cloud);

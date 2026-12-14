@@ -165,6 +165,7 @@
   "noICloud": "Connectez-vous à iCloud dans les Réglages de l’iPhone pour utiliser les cagnottes communes.",
   "cloudOffline": "Pas de connexion à iCloud. Les modifications seront envoyées dès que vous serez en ligne.",
   "cloudFailed": "Impossible de joindre iCloud. Réessayez.",
+  "joinFailed": "Impossible de rejoindre le portefeuille partagé.",
   "sharedSplitNote": "Les dépenses sont partagées à parts égales entre les membres. Les versements comptent pour la personne qui les a faits.",
   "sharedMembersCount": "Membres : {count}",
   "sharedBadge": "Commune",

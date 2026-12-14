@@ -297,6 +297,7 @@
   "noICloud": "Sign in to iCloud in the iPhone Settings to use shared wallets.",
   "cloudOffline": "No connection to iCloud. Changes will be sent once you are online.",
   "cloudFailed": "Couldn't reach iCloud. Try again.",
+  "joinFailed": "Couldn't join the shared wallet.",
   "sharedSplitNote": "Expenses are split equally between the members. Top-ups count for whoever made them.",
   "sharedMembersCount": "Members: {count}",
   "@sharedMembersCount": {

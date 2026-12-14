@@ -165,6 +165,7 @@
   "noICloud": "Melden Sie sich in den iPhone-Einstellungen bei iCloud an, um gemeinsame Kassen zu nutzen.",
   "cloudOffline": "Keine Verbindung zu iCloud. Änderungen werden gesendet, sobald eine Verbindung besteht.",
   "cloudFailed": "iCloud nicht erreichbar. Bitte erneut versuchen.",
+  "joinFailed": "Beitritt zum gemeinsamen Wallet fehlgeschlagen.",
   "sharedSplitNote": "Ausgaben werden gleichmäßig auf die Mitglieder aufgeteilt. Einzahlungen zählen für die Person, die sie gemacht hat.",
   "sharedMembersCount": "Mitglieder: {count}",
   "sharedBadge": "Gemeinsam",

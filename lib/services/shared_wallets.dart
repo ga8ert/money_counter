@@ -53,11 +53,26 @@ class SharedWalletsApi {
   /// Every wallet's record zone is named so (the rest is a uuid).
   static const zonePrefix = 'wallet-';
 
-  /// Called when something changed in the cloud that the app should pull
-  /// (e.g. the user just accepted an invitation link).
-  void listen(void Function() onChanged) {
+  /// [onChanged]: something changed in the cloud that the app should pull.
+  /// [onJoined]: the user opened an invitation link and joined that wallet.
+  /// [onJoinFailed]: joining failed, with the CloudException code.
+  void listen(
+    void Function() onChanged, {
+    void Function(CloudWalletRef ref)? onJoined,
+    void Function(String code)? onJoinFailed,
+  }) {
     _channel.setMethodCallHandler((call) async {
-      if (call.method == 'changed') onChanged();
+      final a = call.arguments is Map ? call.arguments as Map : const {};
+      switch (call.method) {
+        case 'changed':
+          onChanged();
+        case 'joined':
+          onJoined?.call(
+            CloudWalletRef(a['zone'] as String, a['owner'] as String),
+          );
+        case 'joinFailed':
+          onJoinFailed?.call(a['code'] as String? ?? 'cloud');
+      }
     });
   }
 

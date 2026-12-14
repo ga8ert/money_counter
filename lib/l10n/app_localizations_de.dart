@@ -578,6 +578,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cloudFailed => 'iCloud nicht erreichbar. Bitte erneut versuchen.';
 
   @override
+  String get joinFailed => 'Beitritt zum gemeinsamen Wallet fehlgeschlagen.';
+
+  @override
   String get sharedSplitNote =>
       'Ausgaben werden gleichmäßig auf die Mitglieder aufgeteilt. Einzahlungen zählen für die Person, die sie gemacht hat.';
 

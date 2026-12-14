@@ -23,6 +23,14 @@ mixin _SharedWallets on ChangeNotifier {
   String? _sharedError;
   Timer? _sharedTimer;
 
+  /// Wallets just joined by a link: synced (and not taken for removed)
+  /// until iCloud lists them too.
+  final _joinedRefs = <String, CloudWalletRef>{};
+  final _joins = StreamController<SharedJoin>.broadcast();
+
+  /// Results of opening invitation links, for a message on screen.
+  Stream<SharedJoin> get sharedJoins => _joins.stream;
+
   /// Shared wallets exist on this platform at all (iOS).
   bool get sharedWalletsSupported => _cloud != null;
 
@@ -486,15 +494,43 @@ mixin _SharedWallets on ChangeNotifier {
   // ---------- Sync ----------
 
   Future<void>? _sharedSyncing;
+  bool _syncAgain = false;
 
   /// Uploads waiting changes, then pulls every shared wallet from iCloud.
+  /// Asked while a sync runs: one more sync follows it, so a change that
+  /// came in meanwhile (e.g. a wallet just joined) is not missed.
   Future<void> syncShared() {
-    final running = _sharedSyncing;
-    if (running != null) return running;
-    return _sharedSyncing = _doSharedSync().whenComplete(
-      () => _sharedSyncing = null,
-    );
+    if (_sharedSyncing != null) {
+      _syncAgain = true;
+      return _sharedSyncing!;
+    }
+    return _sharedSyncing = () async {
+      do {
+        _syncAgain = false;
+        await _doSharedSync();
+      } while (_syncAgain);
+    }().whenComplete(() => _sharedSyncing = null);
   }
+
+  Future<void> _joinedSharedWallet(CloudWalletRef ref) async {
+    _joinedRefs[ref.zone] = ref;
+    // iCloud may need a moment before the joined zone shows up in full.
+    for (var i = 0; i < 5; i++) {
+      await syncShared();
+      final a = accountById('sw_${ref.zone}');
+      if (a != null) {
+        _joins.add(SharedJoin(name: a.name, accountId: a.id));
+        return;
+      }
+      if (_sharedError != null && _sharedError != 'offline') break;
+      await Future<void>.delayed(const Duration(seconds: 2));
+    }
+    _joinedRefs.remove(ref.zone);
+    _joins.add(SharedJoin(error: _sharedError ?? 'cloud'));
+  }
+
+  void _joinSharedWalletFailed(String code) =>
+      _joins.add(SharedJoin(error: code));
 
   Future<void> _doSharedSync() async {
     final cloud = _cloud;
@@ -511,6 +547,13 @@ mixin _SharedWallets on ChangeNotifier {
       if (_st['userId'] != me) await _saveSt({'userId': me});
       await _flushOutbox();
       final refs = await cloud.list();
+      for (final j in List.of(_joinedRefs.values)) {
+        if (refs.any((r) => r.zone == j.zone)) {
+          _joinedRefs.remove(j.zone);
+        } else {
+          refs.add(j);
+        }
+      }
       final seen = <String>{};
       for (final ref in refs) {
         try {
@@ -518,6 +561,7 @@ mixin _SharedWallets on ChangeNotifier {
           seen.add('sw_${ref.zone}');
         } on CloudException catch (e) {
           if (!e.isGone) rethrow;
+          _joinedRefs.remove(ref.zone);
         }
       }
       // Deleted by their creator, or we were removed.
@@ -637,4 +681,14 @@ mixin _SharedWallets on ChangeNotifier {
     _sharedTimer?.cancel();
     _sharedTimer = null;
   }
+}
+
+/// Outcome of opening an invitation link: the joined wallet, or an error
+/// code (see CloudException).
+class SharedJoin {
+  const SharedJoin({this.name, this.accountId, this.error});
+
+  final String? name;
+  final String? accountId;
+  final String? error;
 }

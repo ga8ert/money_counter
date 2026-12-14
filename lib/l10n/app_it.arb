@@ -165,6 +165,7 @@
   "noICloud": "Accedi a iCloud nelle Impostazioni dell’iPhone per usare le casse comuni.",
   "cloudOffline": "Nessuna connessione a iCloud. Le modifiche saranno inviate appena sarai online.",
   "cloudFailed": "Impossibile raggiungere iCloud. Riprova.",
+  "joinFailed": "Impossibile unirsi al portafoglio condiviso.",
   "sharedSplitNote": "Le spese sono divise in parti uguali tra i membri. I versamenti contano per chi li ha fatti.",
   "sharedMembersCount": "Membri: {count}",
   "sharedBadge": "Comune",

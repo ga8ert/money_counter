@@ -31,16 +31,59 @@ final class SharedWalletsPlugin: NSObject, FlutterPlugin {
   }
 
   /// Tells Flutter to sync now (a share was accepted, etc.).
-  static func notifyChanged() {
-    DispatchQueue.main.async { channel?.invokeMethod("changed", arguments: nil) }
+  static func notifyChanged() { send("changed", nil) }
+
+  /// Calls Flutter; while its Dart side is not listening yet (the app was
+  /// launched by the link and is still starting), tries again a bit later.
+  static func send(_ method: String, _ args: Any?, attempt: Int = 0) {
+    DispatchQueue.main.async {
+      guard let ch = channel else {
+        if attempt < 30 { retry(method, args, attempt) }
+        return
+      }
+      ch.invokeMethod(method, arguments: args) { r in
+        if (r as? NSObject) === FlutterMethodNotImplemented, attempt < 30 {
+          retry(method, args, attempt)
+        }
+      }
+    }
   }
 
-  /// Joins the wallet behind an iCloud share link the user opened.
+  private static func retry(_ method: String, _ args: Any?, _ attempt: Int) {
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+      send(method, args, attempt: attempt + 1)
+    }
+  }
+
+  /// Joins the wallet behind an iCloud share link the user opened, then
+  /// tells Flutter which zone it is ("joined") or why it failed
+  /// ("joinFailed").
   static func accept(_ metadata: CKShare.Metadata) {
+    let zone = metadata.share.recordID.zoneID
     let op = CKAcceptSharesOperation(shareMetadatas: [metadata])
     op.qualityOfService = .userInitiated
-    op.acceptSharesResultBlock = { _ in notifyChanged() }
+    op.perShareResultBlock = { _, result in
+      switch result {
+      case .success:
+        send("joined", ["zone": zone.zoneName, "owner": zone.ownerName])
+      case .failure(let error):
+        send("joinFailed", ["code": errorCode(error), "message": "\(error)"])
+      }
+    }
     CKContainer(identifier: metadata.containerIdentifier).add(op)
+  }
+
+  static func errorCode(_ error: Error) -> String {
+    guard let ck = error as? CKError else { return "cloud" }
+    switch ck.code {
+    case .notAuthenticated: return "noAccount"
+    case .networkUnavailable, .networkFailure, .serviceUnavailable,
+      .requestRateLimited, .zoneBusy:
+      return "offline"
+    case .zoneNotFound, .userDeletedZone, .unknownItem: return "gone"
+    case .quotaExceeded: return "quota"
+    default: return "cloud"
+    }
   }
 
   func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
@@ -52,20 +95,7 @@ final class SharedWalletsPlugin: NSObject, FlutterPlugin {
       } catch PluginError.notImplemented {
         await MainActor.run { result(FlutterMethodNotImplemented) }
       } catch {
-        let code: String
-        if let ck = error as? CKError {
-          switch ck.code {
-          case .notAuthenticated: code = "noAccount"
-          case .networkUnavailable, .networkFailure, .serviceUnavailable,
-            .requestRateLimited, .zoneBusy:
-            code = "offline"
-          case .zoneNotFound, .userDeletedZone, .unknownItem: code = "gone"
-          case .quotaExceeded: code = "quota"
-          default: code = "cloud"
-          }
-        } else {
-          code = "cloud"
-        }
+        let code = Self.errorCode(error)
         await MainActor.run {
           result(FlutterError(code: code, message: "\(error)", details: nil))
         }

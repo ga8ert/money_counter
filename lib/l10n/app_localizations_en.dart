@@ -574,6 +574,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cloudFailed => 'Couldn\'t reach iCloud. Try again.';
 
   @override
+  String get joinFailed => 'Couldn\'t join the shared wallet.';
+
+  @override
   String get sharedSplitNote =>
       'Expenses are split equally between the members. Top-ups count for whoever made them.';
 

@@ -574,6 +574,9 @@ class AppLocalizationsUk extends AppLocalizations {
       'Не вдалося зв\'язатися з iCloud. Спробуйте ще раз.';
 
   @override
+  String get joinFailed => 'Не вдалося приєднатися до спільного гаманця.';
+
+  @override
   String get sharedSplitNote =>
       'Витрати діляться між учасниками порівну. Поповнення зараховуються тому, хто їх зробив.';
 
