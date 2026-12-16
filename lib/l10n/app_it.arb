@@ -166,6 +166,8 @@
   "cloudOffline": "Nessuna connessione a iCloud. Le modifiche saranno inviate appena sarai online.",
   "cloudFailed": "Impossibile raggiungere iCloud. Riprova.",
   "joinFailed": "Impossibile unirsi al portafoglio condiviso.",
+  "memberPot": "Versato {toppedUp} · speso {spent}",
+  "sharedPotNote": "I soldi nel portafoglio sono comuni: si vede quanto ognuno ha versato e speso.",
   "sharedSplitNote": "Le spese sono divise in parti uguali tra i membri. I versamenti contano per chi li ha fatti.",
   "sharedMembersCount": "Membri: {count}",
   "sharedBadge": "Comune",

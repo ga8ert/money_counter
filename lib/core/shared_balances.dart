@@ -8,6 +8,8 @@ class MemberBalance {
     required this.deposited,
     required this.share,
     required this.settled,
+    this.toppedUp = 0,
+    this.spent = 0,
   });
 
   final String id;
@@ -23,6 +25,12 @@ class MemberBalance {
 
   /// Paid to (+) or received from (−) other members directly.
   final int settled;
+
+  /// Shared pot view: what they put in (incomes, top-ups and, for the
+  /// creator, the start balance) and what they took from the wallet
+  /// (their expenses, money moved out included).
+  final int toppedUp;
+  final int spent;
 
   /// What is theirs in the wallet: above zero they put in more than their
   /// part, below zero they owe that much.
@@ -96,17 +104,28 @@ class Settlement {
 
   final deposited = {for (final id in names.keys) id: 0};
   final settled = {for (final id in names.keys) id: 0};
+  final toppedUp = {for (final id in names.keys) id: 0};
+  final spentBy = {for (final id in names.keys) id: 0};
   var spent = 0;
-  if (createdBy != null) deposited[createdBy] = initialMinor;
+  if (createdBy != null) {
+    deposited[createdBy] = initialMinor;
+    toppedUp[createdBy] = initialMinor;
+  }
   for (final t in transactions) {
     final a = t.authorId;
     if (t.type == TxType.income) {
-      if (a != null) deposited[a] = deposited[a]! + t.amountMinor;
-    } else if (t.isTransfer) {
-      // Taken out to an own account.
-      if (a != null) deposited[a] = deposited[a]! - t.amountMinor;
+      if (a != null) {
+        deposited[a] = deposited[a]! + t.amountMinor;
+        toppedUp[a] = toppedUp[a]! + t.amountMinor;
+      }
     } else {
-      spent += t.amountMinor;
+      if (a != null) spentBy[a] = spentBy[a]! + t.amountMinor;
+      if (t.isTransfer) {
+        // Taken out to an own account.
+        if (a != null) deposited[a] = deposited[a]! - t.amountMinor;
+      } else {
+        spent += t.amountMinor;
+      }
     }
   }
   for (final s in settlements) {
@@ -125,6 +144,8 @@ class Settlement {
         deposited: deposited[ids[i]]!,
         share: base + (i < extra ? 1 : 0),
         settled: settled[ids[i]]!,
+        toppedUp: toppedUp[ids[i]]!,
+        spent: spentBy[ids[i]]!,
       ),
   ]..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 

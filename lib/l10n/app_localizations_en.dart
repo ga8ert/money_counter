@@ -577,6 +577,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get joinFailed => 'Couldn\'t join the shared wallet.';
 
   @override
+  String memberPot(String toppedUp, String spent) {
+    return 'Topped up $toppedUp · spent $spent';
+  }
+
+  @override
+  String get sharedPotNote =>
+      'The money in the wallet is shared: everyone sees how much each person topped up and spent.';
+
+  @override
   String get sharedSplitNote =>
       'Expenses are split equally between the members. Top-ups count for whoever made them.';
 

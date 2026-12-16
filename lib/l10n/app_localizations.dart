@@ -1113,6 +1113,18 @@ abstract class AppLocalizations {
   /// **'Couldn\'t join the shared wallet.'**
   String get joinFailed;
 
+  /// No description provided for @memberPot.
+  ///
+  /// In en, this message translates to:
+  /// **'Topped up {toppedUp} · spent {spent}'**
+  String memberPot(String toppedUp, String spent);
+
+  /// No description provided for @sharedPotNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The money in the wallet is shared: everyone sees how much each person topped up and spent.'**
+  String get sharedPotNote;
+
   /// No description provided for @sharedSplitNote.
   ///
   /// In en, this message translates to:

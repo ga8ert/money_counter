@@ -577,6 +577,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get joinFailed => 'Не вдалося приєднатися до спільного гаманця.';
 
   @override
+  String memberPot(String toppedUp, String spent) {
+    return 'Поповнено $toppedUp · витрачено $spent';
+  }
+
+  @override
+  String get sharedPotNote =>
+      'Гроші в гаманці спільні: видно, скільки кожен поповнив і скільки витратив.';
+
+  @override
   String get sharedSplitNote =>
       'Витрати діляться між учасниками порівну. Поповнення зараховуються тому, хто їх зробив.';
 

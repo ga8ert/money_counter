@@ -581,6 +581,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get joinFailed => 'Impossibile unirsi al portafoglio condiviso.';
 
   @override
+  String memberPot(String toppedUp, String spent) {
+    return 'Versato $toppedUp · speso $spent';
+  }
+
+  @override
+  String get sharedPotNote =>
+      'I soldi nel portafoglio sono comuni: si vede quanto ognuno ha versato e speso.';
+
+  @override
   String get sharedSplitNote =>
       'Le spese sono divise in parti uguali tra i membri. I versamenti contano per chi li ha fatti.';
 

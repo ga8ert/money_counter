@@ -581,6 +581,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get joinFailed => 'Beitritt zum gemeinsamen Wallet fehlgeschlagen.';
 
   @override
+  String memberPot(String toppedUp, String spent) {
+    return 'Eingezahlt $toppedUp · ausgegeben $spent';
+  }
+
+  @override
+  String get sharedPotNote =>
+      'Das Geld im Wallet gehört allen: Man sieht, wie viel jeder eingezahlt und ausgegeben hat.';
+
+  @override
   String get sharedSplitNote =>
       'Ausgaben werden gleichmäßig auf die Mitglieder aufgeteilt. Einzahlungen zählen für die Person, die sie gemacht hat.';
 

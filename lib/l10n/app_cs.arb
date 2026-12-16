@@ -166,6 +166,8 @@
   "cloudOffline": "Žádné připojení k iCloudu. Změny se odešlou, jakmile budete online.",
   "cloudFailed": "Nepodařilo se spojit s iCloudem. Zkuste to znovu.",
   "joinFailed": "Ke sdílené peněžence se nepodařilo připojit.",
+  "memberPot": "Vloženo {toppedUp} · utraceno {spent}",
+  "sharedPotNote": "Peníze v peněžence jsou společné: je vidět, kolik kdo vložil a utratil.",
   "sharedSplitNote": "Výdaje se dělí rovným dílem mezi členy. Vklady se počítají tomu, kdo je provedl.",
   "sharedMembersCount": "Členů: {count}",
   "sharedBadge": "Společná",

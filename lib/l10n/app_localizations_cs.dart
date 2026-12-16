@@ -578,6 +578,15 @@ class AppLocalizationsCs extends AppLocalizations {
   String get joinFailed => 'Ke sdílené peněžence se nepodařilo připojit.';
 
   @override
+  String memberPot(String toppedUp, String spent) {
+    return 'Vloženo $toppedUp · utraceno $spent';
+  }
+
+  @override
+  String get sharedPotNote =>
+      'Peníze v peněžence jsou společné: je vidět, kolik kdo vložil a utratil.';
+
+  @override
   String get sharedSplitNote =>
       'Výdaje se dělí rovným dílem mezi členy. Vklady se počítají tomu, kdo je provedl.';
 

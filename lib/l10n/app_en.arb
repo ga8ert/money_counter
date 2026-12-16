@@ -298,6 +298,14 @@
   "cloudOffline": "No connection to iCloud. Changes will be sent once you are online.",
   "cloudFailed": "Couldn't reach iCloud. Try again.",
   "joinFailed": "Couldn't join the shared wallet.",
+  "memberPot": "Topped up {toppedUp} · spent {spent}",
+  "@memberPot": {
+    "placeholders": {
+      "toppedUp": {"type": "String"},
+      "spent": {"type": "String"}
+    }
+  },
+  "sharedPotNote": "The money in the wallet is shared: everyone sees how much each person topped up and spent.",
   "sharedSplitNote": "Expenses are split equally between the members. Top-ups count for whoever made them.",
   "sharedMembersCount": "Members: {count}",
   "@sharedMembersCount": {

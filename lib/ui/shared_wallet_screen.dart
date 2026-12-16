@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../core/currency.dart';
 import '../core/money.dart';
@@ -201,8 +200,7 @@ class SharedWalletScreen extends StatelessWidget {
         final theme = Theme.of(context);
         final cur = account.currency;
         final me = state.myCloudId;
-        final (:members, :debts) = state.sharedBalancesOf(accountId);
-        final settles = state.settlementsOf(accountId);
+        final members = state.sharedBalancesOf(accountId).members;
         final txs = [
           for (final t in state.transactions)
             if (t.accountId == accountId) t,
@@ -311,74 +309,20 @@ class SharedWalletScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 _Section(
                   title: l.members,
-                  footer: l.sharedSplitNote,
+                  footer: l.sharedPotNote,
                   children: [
                     for (final m in members)
                       ListTile(
                         contentPadding: EdgeInsets.zero,
                         title: Text(name(m.id)),
                         subtitle: Text(
-                          l.memberSummary(
-                            Money.format(m.deposited, currency: cur),
-                            Money.format(m.share, currency: cur),
+                          l.memberPot(
+                            Money.format(m.toppedUp, currency: cur),
+                            Money.format(m.spent, currency: cur),
                           ),
                           style: theme.textTheme.bodySmall,
                         ),
-                        trailing: Text(
-                          Money.format(m.balance, currency: cur, sign: true),
-                        ),
                       ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                _Section(
-                  title: l.debts,
-                  children: [
-                    if (debts.isEmpty)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        child: Text(l.allSettled),
-                      ),
-                    for (final d in debts)
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text('${name(d.fromId)} → ${name(d.toId)}'),
-                        subtitle: Text(Money.format(d.amount, currency: cur)),
-                        trailing: TextButton(
-                          onPressed: () => _settle(
-                            context,
-                            fromId: d.fromId,
-                            toId: d.toId,
-                            from: name(d.fromId),
-                            to: name(d.toId),
-                            amount: d.amount,
-                            currency: cur,
-                          ),
-                          child: Text(l.settleUp),
-                        ),
-                      ),
-                    if (settles.isNotEmpty) ...[
-                      const SizedBox(height: 8),
-                      Text(l.settlements, style: theme.textTheme.bodySmall),
-                      for (final s in settles)
-                        ListTile(
-                          dense: true,
-                          contentPadding: EdgeInsets.zero,
-                          title: Text(
-                            '${name(s.fromId)} → ${name(s.toId)}  '
-                            '${Money.format(s.amountMinor, currency: cur)}',
-                          ),
-                          subtitle: Text(
-                            DateFormat.yMMMd(l.localeName).format(s.date),
-                          ),
-                          trailing: IconButton(
-                            tooltip: l.delete,
-                            icon: const Icon(Icons.close, size: 18),
-                            onPressed: () =>
-                                state.deleteSettlement(accountId, s.id),
-                          ),
-                        ),
-                    ],
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -415,45 +359,6 @@ class SharedWalletScreen extends StatelessWidget {
       _snack(
         context,
         [cloudErrorText(l, error.code), ?error.message].join("\n"),
-      );
-    }
-  }
-
-  Future<void> _settle(
-    BuildContext context, {
-    required String fromId,
-    required String toId,
-    required String from,
-    required String to,
-    required int amount,
-    required String currency,
-  }) async {
-    final l = context.l10n;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l.settleUpTitle),
-        content: Text(
-          l.settleUpBody(from, to, Money.format(amount, currency: currency)),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(l.settleUp),
-          ),
-        ],
-      ),
-    );
-    if (ok == true) {
-      await state.addSettlement(
-        accountId,
-        fromId: fromId,
-        toId: toId,
-        amountMinor: amount,
       );
     }
   }

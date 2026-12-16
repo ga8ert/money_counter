@@ -166,6 +166,8 @@
   "cloudOffline": "Geen verbinding met iCloud. Wijzigingen worden verstuurd zodra je online bent.",
   "cloudFailed": "Kan iCloud niet bereiken. Probeer het opnieuw.",
   "joinFailed": "Deelnemen aan de gedeelde portemonnee is mislukt.",
+  "memberPot": "Gestort {toppedUp} · uitgegeven {spent}",
+  "sharedPotNote": "Het geld in de portemonnee is gedeeld: je ziet hoeveel iedereen heeft gestort en uitgegeven.",
   "sharedSplitNote": "Uitgaven worden gelijk verdeeld over de leden. Stortingen tellen voor wie ze heeft gedaan.",
   "sharedMembersCount": "Leden: {count}",
   "sharedBadge": "Gedeeld",

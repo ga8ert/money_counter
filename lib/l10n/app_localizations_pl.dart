@@ -579,6 +579,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get joinFailed => 'Nie udało się dołączyć do wspólnego portfela.';
 
   @override
+  String memberPot(String toppedUp, String spent) {
+    return 'Wpłacono $toppedUp · wydano $spent';
+  }
+
+  @override
+  String get sharedPotNote =>
+      'Pieniądze w portfelu są wspólne: widać, ile każdy wpłacił i wydał.';
+
+  @override
   String get sharedSplitNote =>
       'Wydatki są dzielone po równo między członków. Wpłaty liczą się dla osoby, która je zrobiła.';
 

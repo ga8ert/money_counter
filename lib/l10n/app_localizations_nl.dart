@@ -579,6 +579,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get joinFailed => 'Deelnemen aan de gedeelde portemonnee is mislukt.';
 
   @override
+  String memberPot(String toppedUp, String spent) {
+    return 'Gestort $toppedUp · uitgegeven $spent';
+  }
+
+  @override
+  String get sharedPotNote =>
+      'Het geld in de portemonnee is gedeeld: je ziet hoeveel iedereen heeft gestort en uitgegeven.';
+
+  @override
   String get sharedSplitNote =>
       'Uitgaven worden gelijk verdeeld over de leden. Stortingen tellen voor wie ze heeft gedaan.';
 

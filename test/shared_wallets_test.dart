@@ -146,6 +146,20 @@ void main() {
   setUpAll(() => initializeDateFormatting());
 
   group('sharedBalances', () {
+    test('pot view: what each one topped up and spent', () {
+      final r = sharedBalances(
+        members: {'a': 'Ann', 'b': 'Bob'},
+        transactions: [
+          _tx('a', TxType.income, 4800, tr: 't1'),
+          _tx('b', TxType.expense, 2000),
+        ],
+      );
+      final ann = r.members.firstWhere((m) => m.id == 'a');
+      final bob = r.members.firstWhere((m) => m.id == 'b');
+      expect((ann.toppedUp, ann.spent), (4800, 0));
+      expect((bob.toppedUp, bob.spent), (0, 2000));
+    });
+
     test('expenses are split equally, top-ups count for their author', () {
       final r = sharedBalances(
         members: {'a': 'Ann', 'b': 'Bob'},

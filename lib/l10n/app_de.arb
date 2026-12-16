@@ -166,6 +166,8 @@
   "cloudOffline": "Keine Verbindung zu iCloud. Änderungen werden gesendet, sobald eine Verbindung besteht.",
   "cloudFailed": "iCloud nicht erreichbar. Bitte erneut versuchen.",
   "joinFailed": "Beitritt zum gemeinsamen Wallet fehlgeschlagen.",
+  "memberPot": "Eingezahlt {toppedUp} · ausgegeben {spent}",
+  "sharedPotNote": "Das Geld im Wallet gehört allen: Man sieht, wie viel jeder eingezahlt und ausgegeben hat.",
   "sharedSplitNote": "Ausgaben werden gleichmäßig auf die Mitglieder aufgeteilt. Einzahlungen zählen für die Person, die sie gemacht hat.",
   "sharedMembersCount": "Mitglieder: {count}",
   "sharedBadge": "Gemeinsam",
