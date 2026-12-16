@@ -45,7 +45,14 @@ mixin _SharedWallets on ChangeNotifier {
   bool get cloudChecked => _cloudChecked;
 
   /// Code of the last failed sync ('offline', 'noAccount' ...), or null.
-  String? get sharedError => _sharedError;
+  String? get sharedError =>
+      _sharedError ?? (_uploadError != null ? 'cloud' : null);
+
+  /// iOS's words about [sharedError], to find the cause.
+  String? get sharedErrorDetail => _sharedErrorDetail ?? _uploadError;
+
+  /// Why the last change could not be saved in iCloud (it was dropped).
+  String? _uploadError;
 
   /// Our iCloud user id (remembered, so it is known offline too).
   String? get myCloudId => _cloudUserId ?? _st['userId'] as String?;
@@ -478,12 +485,14 @@ mixin _SharedWallets on ChangeNotifier {
             (o['fields'] as Map).cast<String, Object?>(),
           );
         }
+        _uploadError = null;
       } on CloudException catch (e) {
         // The wallet is gone, or the change can never be saved: drop it.
         if (!e.isGone && e.code != 'cloud') {
           _sharedError = e.code;
           return;
         }
+        if (e.code == 'cloud') _uploadError = e.message ?? 'cloud';
       }
       final sent = jsonEncode(o);
       await _saveSt({
@@ -598,6 +607,11 @@ mixin _SharedWallets on ChangeNotifier {
   Future<void> _apply(CloudWalletRef ref, CloudSnapshot snap, String me) async {
     final w = snap.wallet;
     if (w.isEmpty) {
+      final mine = accountById('sw_${ref.zone}');
+      if (ref.owner == Account.ownOwnerName && mine != null) {
+        await _reupload(mine, me);
+        return;
+      }
       // Created a moment ago, not all there yet.
       _zoneIssues[ref.zone] =
           'no Wallet record (${snap.members.length} members, '
@@ -681,6 +695,38 @@ mixin _SharedWallets on ChangeNotifier {
         ..._meta(id),
         'members': {...members, me: mySharedName},
       });
+    }
+  }
+
+  /// Our own wallet whose records never reached iCloud (saved by an older
+  /// version that did not notice failed saves): sends all of it again.
+  Future<void> _reupload(Account a, String me) async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    await _queue(a, 'save', 'Wallet', 'wallet', {
+      'name': a.name,
+      'currency': a.currency,
+      'initialMinor': a.initialMinor,
+      'createdBy': me,
+      'createdAt': now,
+    });
+    await _queue(a, 'save', 'Member', me, {
+      'id': me,
+      'name': mySharedName,
+      'joinedAt': now,
+    });
+    for (final t in transactions.where((t) => t.accountId == a.id)) {
+      await _queue(a, 'save', 'Entry', t.id, _entryFields(t));
+    }
+    for (final s in (_meta(a.id)['settles'] as List? ?? const [])) {
+      if (s is Map && s['id'] is String) {
+        await _queue(
+          a,
+          'save',
+          'Settle',
+          s['id'] as String,
+          {...s.cast<String, Object?>()}..remove('id'),
+        );
+      }
     }
   }
 

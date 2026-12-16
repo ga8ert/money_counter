@@ -90,7 +90,10 @@ class _CreateSheetState extends State<_CreateSheet> {
     if (error != null) {
       setState(() {
         _busy = false;
-        _error = cloudErrorText(context.l10n, error.code);
+        _error = [
+          cloudErrorText(context.l10n, error.code),
+          ?error.message,
+        ].join("\n");
       });
       return;
     }
@@ -254,7 +257,10 @@ class SharedWalletScreen extends StatelessWidget {
                 if (error != null) ...[
                   const SizedBox(height: 4),
                   Text(
-                    cloudErrorText(l, error),
+                    [
+                      cloudErrorText(l, error),
+                      ?state.sharedErrorDetail,
+                    ].join('\n'),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodySmall,
                   ),
@@ -406,7 +412,10 @@ class SharedWalletScreen extends StatelessWidget {
       message: l.inviteMessage(walletName),
     );
     if (error != null && context.mounted) {
-      _snack(context, cloudErrorText(l, error.code));
+      _snack(
+        context,
+        [cloudErrorText(l, error.code), ?error.message].join("\n"),
+      );
     }
   }
 
@@ -480,7 +489,10 @@ class SharedWalletScreen extends StatelessWidget {
     final error = await state.leaveSharedWallet(accountId);
     if (!context.mounted) return;
     if (error != null) {
-      _snack(context, cloudErrorText(l, error.code));
+      _snack(
+        context,
+        [cloudErrorText(l, error.code), ?error.message].join("\n"),
+      );
     } else {
       Navigator.pop(context);
     }

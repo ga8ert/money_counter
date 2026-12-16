@@ -187,13 +187,15 @@ final class SharedWalletsPlugin: NSObject, FlutterPlugin {
     else { throw PluginError.badArguments }
     let db = container.privateCloudDatabase
     let z = CKRecordZone(zoneName: zone)
-    _ = try await db.modifyRecordZones(saving: [z], deleting: [])
+    try Self.check(try await db.modifyRecordZones(saving: [z], deleting: []).saveResults)
     let records = [
       Self.record("Wallet", "wallet", wallet, z.zoneID),
       Self.record("Member", memberId, member, z.zoneID),
     ]
-    _ = try await db.modifyRecords(
-      saving: records, deleting: [], savePolicy: .changedKeys, atomically: true)
+    try Self.check(
+      try await db.modifyRecords(
+        saving: records, deleting: [], savePolicy: .changedKeys, atomically: true
+      ).saveResults)
     return CKCurrentUserDefaultName
   }
 
@@ -239,9 +241,11 @@ final class SharedWalletsPlugin: NSObject, FlutterPlugin {
     guard let type = a["type"] as? String, let id = a["id"] as? String,
       let fields = a["fields"] as? [String: Any]
     else { throw PluginError.badArguments }
-    _ = try await database(for: zone).modifyRecords(
-      saving: [Self.record(type, id, fields, zone)], deleting: [],
-      savePolicy: .changedKeys)
+    try Self.check(
+      try await database(for: zone).modifyRecords(
+        saving: [Self.record(type, id, fields, zone)], deleting: [],
+        savePolicy: .changedKeys
+      ).saveResults)
     return nil
   }
 
@@ -249,8 +253,10 @@ final class SharedWalletsPlugin: NSObject, FlutterPlugin {
     let zone = try zoneID(a)
     guard let id = a["id"] as? String else { throw PluginError.badArguments }
     do {
-      _ = try await database(for: zone).modifyRecords(
-        saving: [], deleting: [CKRecord.ID(recordName: id, zoneID: zone)])
+      try Self.check(
+        try await database(for: zone).modifyRecords(
+          saving: [], deleting: [CKRecord.ID(recordName: id, zoneID: zone)]
+        ).deleteResults)
     } catch let e as CKError where e.code == .unknownItem {
       // Already gone.
     }
@@ -276,6 +282,7 @@ final class SharedWalletsPlugin: NSObject, FlutterPlugin {
     share.publicPermission = .readWrite
     let saved = try await db.modifyRecords(
       saving: [share], deleting: [], savePolicy: .changedKeys)
+    try Self.check(saved.saveResults)
     if case .success(let r)? = saved.saveResults[shareID], let s = r as? CKShare {
       share = s
     }
@@ -290,18 +297,35 @@ final class SharedWalletsPlugin: NSObject, FlutterPlugin {
     let zone = try zoneID(a)
     do {
       if zone.ownerName == CKCurrentUserDefaultName {
-        _ = try await container.privateCloudDatabase.modifyRecordZones(
-          saving: [], deleting: [zone])
+        try Self.check(
+          try await container.privateCloudDatabase.modifyRecordZones(
+            saving: [], deleting: [zone]
+          ).deleteResults)
       } else {
         // Deleting the share from the shared database removes us from it.
         let shareID = CKRecord.ID(recordName: CKRecordNameZoneWideShare, zoneID: zone)
-        _ = try await container.sharedCloudDatabase.modifyRecords(
-          saving: [], deleting: [shareID])
+        try Self.check(
+          try await container.sharedCloudDatabase.modifyRecords(
+            saving: [], deleting: [shareID]
+          ).deleteResults)
       }
     } catch let e as CKError where e.code == .zoneNotFound || e.code == .unknownItem {
       // Already gone.
     }
     return nil
+  }
+
+  /// CloudKit reports a failed record or zone in the results, not by
+  /// throwing: throws the first such error. (atomically: the others then
+  /// fail with batchRequestFailed, so the real cause is preferred.)
+  private static func check<K, V>(_ results: [K: Result<V, Error>]) throws {
+    var first: Error?
+    for (_, r) in results {
+      guard case .failure(let e) = r else { continue }
+      if (e as? CKError)?.code != .batchRequestFailed { throw e }
+      first = first ?? e
+    }
+    if let first { throw first }
   }
 
   // MARK: - Records <-> maps
