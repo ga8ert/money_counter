@@ -88,7 +88,15 @@ class _SpendAppState extends State<SpendApp> {
     if (error != null) {
       final l = nav.context.l10n;
       _messenger.currentState?.showSnackBar(
-        SnackBar(content: Text('${l.joinFailed} ${cloudErrorText(l, error)}')),
+        SnackBar(
+          content: Text(
+            [
+              '${l.joinFailed} ${cloudErrorText(l, error)}',
+              ?join.detail,
+            ].join('\n\n'),
+          ),
+          duration: const Duration(seconds: 10),
+        ),
       );
     } else if (id != null) {
       nav.popUntil((r) => r.isFirst);

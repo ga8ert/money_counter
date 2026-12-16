@@ -55,11 +55,12 @@ class SharedWalletsApi {
 
   /// [onChanged]: something changed in the cloud that the app should pull.
   /// [onJoined]: the user opened an invitation link and joined that wallet.
-  /// [onJoinFailed]: joining failed, with the CloudException code.
+  /// [onJoinFailed]: joining failed, with the CloudException code and
+  /// iOS's description of the error.
   void listen(
     void Function() onChanged, {
     void Function(CloudWalletRef ref)? onJoined,
-    void Function(String code)? onJoinFailed,
+    void Function(String code, String? detail)? onJoinFailed,
   }) {
     _channel.setMethodCallHandler((call) async {
       final a = call.arguments is Map ? call.arguments as Map : const {};
@@ -71,7 +72,10 @@ class SharedWalletsApi {
             CloudWalletRef(a['zone'] as String, a['owner'] as String),
           );
         case 'joinFailed':
-          onJoinFailed?.call(a['code'] as String? ?? 'cloud');
+          onJoinFailed?.call(
+            a['code'] as String? ?? 'cloud',
+            a['message'] as String?,
+          );
       }
     });
   }

@@ -60,6 +60,19 @@ final class SharedWalletsPlugin: NSObject, FlutterPlugin {
   /// ("joinFailed").
   static func accept(_ metadata: CKShare.Metadata) {
     let zone = metadata.share.recordID.zoneID
+    // Our own link (opened on a phone with the creator's Apple ID): the
+    // wallet is already in our private database, there is nothing to accept.
+    var isOwner = metadata.share.owner == metadata.share.currentUserParticipant
+    if #available(iOS 16.0, *) { isOwner = isOwner || metadata.participantRole == .owner }
+    if isOwner {
+      send("joined", ["zone": zone.zoneName, "owner": CKCurrentUserDefaultName])
+      return
+    }
+    // Joined before: already in our shared database.
+    if metadata.participantStatus == .accepted {
+      send("joined", ["zone": zone.zoneName, "owner": zone.ownerName])
+      return
+    }
     let op = CKAcceptSharesOperation(shareMetadatas: [metadata])
     op.qualityOfService = .userInitiated
     op.perShareResultBlock = { _, result in
@@ -67,10 +80,18 @@ final class SharedWalletsPlugin: NSObject, FlutterPlugin {
       case .success:
         send("joined", ["zone": zone.zoneName, "owner": zone.ownerName])
       case .failure(let error):
-        send("joinFailed", ["code": errorCode(error), "message": "\(error)"])
+        send("joinFailed", ["code": errorCode(error), "message": describe(error)])
       }
     }
     CKContainer(identifier: metadata.containerIdentifier).add(op)
+  }
+
+  /// Short text for the user and for us: iOS's own description + code.
+  static func describe(_ error: Error) -> String {
+    if let ck = error as? CKError {
+      return "\(ck.localizedDescription) (CKError \(ck.code.rawValue))"
+    }
+    return error.localizedDescription
   }
 
   static func errorCode(_ error: Error) -> String {

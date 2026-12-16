@@ -30,7 +30,7 @@ class FakeCloud extends SharedWalletsApi {
   void listen(
     void Function() onChanged, {
     void Function(CloudWalletRef ref)? onJoined,
-    void Function(String code)? onJoinFailed,
+    void Function(String code, String? detail)? onJoinFailed,
   }) => joined = onJoined;
 
   @override

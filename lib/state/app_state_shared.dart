@@ -529,8 +529,8 @@ mixin _SharedWallets on ChangeNotifier {
     _joins.add(SharedJoin(error: _sharedError ?? 'cloud'));
   }
 
-  void _joinSharedWalletFailed(String code) =>
-      _joins.add(SharedJoin(error: code));
+  void _joinSharedWalletFailed(String code, String? detail) =>
+      _joins.add(SharedJoin(error: code, detail: detail));
 
   Future<void> _doSharedSync() async {
     final cloud = _cloud;
@@ -686,9 +686,12 @@ mixin _SharedWallets on ChangeNotifier {
 /// Outcome of opening an invitation link: the joined wallet, or an error
 /// code (see CloudException).
 class SharedJoin {
-  const SharedJoin({this.name, this.accountId, this.error});
+  const SharedJoin({this.name, this.accountId, this.error, this.detail});
 
   final String? name;
   final String? accountId;
   final String? error;
+
+  /// iOS's own words about the error, shown so the cause can be found.
+  final String? detail;
 }
