@@ -255,7 +255,7 @@ final class SharedWalletsPlugin: NSObject, FlutterPlugin {
     do {
       try Self.check(
         try await database(for: zone).modifyRecords(
-          saving: [], deleting: [CKRecord.ID(recordName: id, zoneID: zone)]
+          saving: [], deleting: [CKRecord.ID(recordName: Self.recordName(id), zoneID: zone)]
         ).deleteResults)
     } catch let e as CKError where e.code == .unknownItem {
       // Already gone.
@@ -330,10 +330,20 @@ final class SharedWalletsPlugin: NSObject, FlutterPlugin {
 
   // MARK: - Records <-> maps
 
+  /// CloudKit refuses record names that start with "_", and iCloud user ids
+  /// (the names of Member records) do: such names get "uid" in front.
+  /// Other ids are uuids and never start so.
+  static func recordName(_ id: String) -> String { id.hasPrefix("_") ? "uid" + id : id }
+
+  static func appId(_ name: String) -> String {
+    name.hasPrefix("uid_") ? String(name.dropFirst(3)) : name
+  }
+
   private static func record(
     _ type: String, _ id: String, _ fields: [String: Any], _ zone: CKRecordZone.ID
   ) -> CKRecord {
-    let r = CKRecord(recordType: type, recordID: CKRecord.ID(recordName: id, zoneID: zone))
+    let r = CKRecord(
+      recordType: type, recordID: CKRecord.ID(recordName: recordName(id), zoneID: zone))
     for (k, v) in fields {
       switch v {
       case let s as String: r[k] = s as CKRecordValue
@@ -352,8 +362,8 @@ final class SharedWalletsPlugin: NSObject, FlutterPlugin {
   }
 
   private static func fields(_ r: CKRecord) -> [String: Any] {
-    var out: [String: Any] = ["id": r.recordID.recordName]
-    for k in r.allKeys() {
+    var out: [String: Any] = ["id": appId(r.recordID.recordName)]
+    for k in r.allKeys() where k != "id" {
       switch r[k] {
       case let s as String: out[k] = s
       case let d as Date: out[k] = Int64(d.timeIntervalSince1970 * 1000)
