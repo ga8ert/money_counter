@@ -28,6 +28,10 @@ mixin _SharedWallets on ChangeNotifier {
   final _joinedRefs = <String, CloudWalletRef>{};
   final _joins = StreamController<SharedJoin>.broadcast();
 
+  /// What went wrong with a zone in the last sync, for the join message.
+  final _zoneIssues = <String, String>{};
+  String? _sharedErrorDetail;
+
   /// Results of opening invitation links, for a message on screen.
   Stream<SharedJoin> get sharedJoins => _joins.stream;
 
@@ -526,7 +530,12 @@ mixin _SharedWallets on ChangeNotifier {
       await Future<void>.delayed(const Duration(seconds: 2));
     }
     _joinedRefs.remove(ref.zone);
-    _joins.add(SharedJoin(error: _sharedError ?? 'cloud'));
+    _joins.add(
+      SharedJoin(
+        error: _sharedError ?? 'cloud',
+        detail: _zoneIssues[ref.zone] ?? _sharedErrorDetail,
+      ),
+    );
   }
 
   void _joinSharedWalletFailed(String code, String? detail) =>
@@ -557,10 +566,12 @@ mixin _SharedWallets on ChangeNotifier {
       final seen = <String>{};
       for (final ref in refs) {
         try {
+          _zoneIssues.remove(ref.zone);
           await _apply(ref, await cloud.fetch(ref), me);
           seen.add('sw_${ref.zone}');
         } on CloudException catch (e) {
           if (!e.isGone) rethrow;
+          _zoneIssues[ref.zone] = 'fetch ${ref.owner}: ${e.message}';
           _joinedRefs.remove(ref.zone);
         }
       }
@@ -572,10 +583,12 @@ mixin _SharedWallets on ChangeNotifier {
         }
       }
       _sharedError = null;
+      _sharedErrorDetail = null;
       _startSharedTimer();
     } on CloudException catch (e) {
       _cloudChecked = true;
       _sharedError = e.code;
+      _sharedErrorDetail = e.message;
     }
     notifyListeners();
     // Member records added while applying.
@@ -584,7 +597,13 @@ mixin _SharedWallets on ChangeNotifier {
 
   Future<void> _apply(CloudWalletRef ref, CloudSnapshot snap, String me) async {
     final w = snap.wallet;
-    if (w.isEmpty) return; // created a moment ago, not all there yet
+    if (w.isEmpty) {
+      // Created a moment ago, not all there yet.
+      _zoneIssues[ref.zone] =
+          'no Wallet record (${snap.members.length} members, '
+          '${snap.entries.length} entries)';
+      return;
+    }
     final id = 'sw_${ref.zone}';
     final old = accountById(id);
     final account = Account(

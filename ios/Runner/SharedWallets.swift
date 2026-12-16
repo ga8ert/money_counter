@@ -118,7 +118,7 @@ final class SharedWalletsPlugin: NSObject, FlutterPlugin {
       } catch {
         let code = Self.errorCode(error)
         await MainActor.run {
-          result(FlutterError(code: code, message: "\(error)", details: nil))
+          result(FlutterError(code: code, message: "\(call.method): \(Self.describe(error))", details: nil))
         }
       }
     }
